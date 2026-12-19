@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Практика Arduino</title>
+<meta name="claude:search" content="Учебный сайт с четырьмя практическими работами на Arduino Uno: яркость светодиода, парковочный радар, радар с датчиком звука и игра «Бинарная схватка». Во вкладках методика выполнения, видео сборки и модели в симуляторе, компоненты и ход работы. Портфолио, отчёт по практике.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home">Практика Arduino</a>
+  <nav aria-label="Основные вкладки">
+    <a href="#home">Главная</a>
+    <a href="#method">Методика</a>
+    <a href="#works">Практические работы</a>
+    <a href="#about">О проекте</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- ГЛАВНАЯ -->
+<section class="page" id="home">
+  <div class="hero">
+    <div>
+      <h1>Программирование микроконтроллеров</h1>
+      <p class="lead">Четыре практические работы на Arduino Uno. У каждой есть методика, видео модели в симуляторе и видео собранной схемы.</p>
+      <p><a class="button" href="#w21">Смотреть работы</a> <a class="textlink" href="#method">Методика выполнения</a></p>
+    </div>
+    <div class="lcd" aria-hidden="true"><div class="lcd-screen"><span id="lcd1">Binary Battle!</span><span id="lcd2">Press # to start</span></div></div>
+  </div>
+  <div class="cards">
+    <a class="card" href="#w21"><img src="img/2-1-sborka.jpg" alt="Плата Arduino и макетная плата с двумя кнопками и зелёным светодиодом"><b>2.1. Яркость светодиода</b><span>Две кнопки и ШИМ</span></a>
+    <a class="card" href="#w22"><img src="img/2-2-sborka.jpg" alt="Собранный парковочный радар с датчиком HC-SR04 и LCD-экраном"><b>2.2. Парковочный радар</b><span>Датчик HC-SR04 и LCD</span></a>
+    <a class="card" href="#w23"><img src="img/2-3-sborka.jpg" alt="Собранная схема с датчиком звука и LCD-экраном"><b>2.3. Радар с датчиком звука</b><span>Модуль KY-037 и LCD</span></a>
+    <a class="card" href="#w24"><img src="img/2-4-sborka.jpg" alt="Игра «Бинарная схватка»: LCD-экран, светодиоды и клавиатура"><b>2.4. Бинарная схватка</b><span>Игра на регистре 74HC595</span></a>
+  </div>
+</section>
+
+<!-- МЕТОДИКА -->
+<section class="page" id="method">
+  <h1>Методика выполнения</h1>
+  <p class="lead">Все четыре работы выполняются по одному порядку: сначала модель в симуляторе, затем сборка на макетной плате.</p>
+  <ol class="steps">
+    <li><b>Изучить задание.</b> Определить, что устройство принимает на вход (кнопки, датчик) и что выдаёт (свет, звук, текст на экране).</li>
+    <li><b>Подобрать компоненты.</b> Составить список деталей и таблицу подключений: вывод компонента и пин Arduino.</li>
+    <li><b>Собрать модель в симуляторе.</b> Работы 2.1 и 2.2 собраны в Tinkercad, 2.3 и 2.4 — в Cirkit Designer.</li>
+    <li><b>Написать скетч.</b> В <code>setup()</code> настроить пины и экран, в <code>loop()</code> — опрос входов и управление выходами.</li>
+    <li><b>Проверить модель.</b> Запустить симуляцию и пройти все режимы работы устройства.</li>
+    <li><b>Собрать схему на макетной плате.</b> Соединять детали при отключённом USB-кабеле, светодиоды подключать через резисторы.</li>
+    <li><b>Загрузить скетч и проверить схему.</b> Выбрать в Arduino IDE плату и порт, загрузить программу, сравнить поведение с моделью.</li>
+    <li><b>Записать результат.</b> Снять видео работы, добавить схемы и скетч в отчёт.</li>
+  </ol>
+  <h2>Перед включением</h2>
+  <ul>
+    <li>Плюс и минус питания не соединены между собой.</li>
+    <li>Длинная ножка светодиода (анод) идёт к пину, короткая (катод) — к GND.</li>
+    <li>Земля всех модулей соединена с GND платы.</li>
+    <li>У LCD с модулем I2C вывод SDA подключён к A4, SCL — к A5.</li>
+  </ul>
+  <h2>Если не работает</h2>
+  <div class="scroll"><table>
+    <tr><th>Что видно</th><th>Что проверить</th></tr>
+    <tr><td>Экран светится, но текста нет</td><td>Контраст на модуле I2C и адрес экрана в скетче (обычно 0x27 или 0x3F)</td></tr>
+    <tr><td>Кнопка срабатывает сама</td><td>Подтягивающий резистор или режим <code>INPUT_PULLUP</code></td></tr>
+    <tr><td>Дальномер показывает 999.0</td><td>Эхо не получено: проверить провода TRIG и ECHO</td></tr>
+    <tr><td>Яркость не меняется плавно</td><td>Светодиод должен стоять на пине с ШИМ (~3, 5, 6, 9, 10, 11)</td></tr>
+  </table></div>
+</section>
+
+<!-- РАБОТЫ -->
+<section class="page" id="works">
+  <h1>Практические работы</h1>
+  <nav class="sub" aria-label="Выбор работы">
+    <a href="#w21">2.1 Светодиод</a><a href="#w22">2.2 Радар</a><a href="#w23">2.3 Датчик звука</a><a href="#w24">2.4 Бинарная схватка</a>
+  </nav>
+
+  <article class="work" id="w21">
+    <h2>2.1. Управление яркостью светодиода</h2>
+    <p class="lead">Одна кнопка плавно увеличивает яркость светодиода, вторая уменьшает.</p>
+    <div class="videos">
+      <figure><video controls preload="none" playsinline poster="img/2-1-sborka.jpg" src="video/2-1-sborka.mp4"></video><figcaption>Монтажная сборка</figcaption></figure>
+      <figure><video controls preload="none" playsinline poster="img/2-1-tinkercad.jpg" src="video/2-1-tinkercad.mp4"></video><figcaption>Модель в Tinkercad</figcaption></figure>
+    </div>
+    <div class="cols">
+      <div><h3>Компоненты</h3><ul><li>Arduino Uno</li><li>Светодиод</li><li>Две тактовые кнопки</li><li>Резисторы, макетная плата, провода</li></ul></div>
+      <div><h3>Подключение</h3><table><tr><th>Компонент</th><th>Пин</th></tr><tr><td>Кнопка «ярче»</td><td>12</td></tr><tr><td>Кнопка «темнее»</td><td>10</td></tr><tr><td>Светодиод</td><td>~11 (ШИМ)</td></tr></table></div>
+    </div>
+    <h3>Ход работы</h3>
+    <ol>
+      <li>Подключить светодиод через резистор к пину 11, кнопки — к пинам 12 и 10.</li>
+      <li>Хранить яркость в переменной <code>level</code> от 0 до 255.</li>
+      <li>Пока нажата первая кнопка, прибавлять единицу, пока нажата вторая — отнимать.</li>
+      <li>Выводить значение через <code>analogWrite()</code> и ждать 10 мс.</li>
+    </ol>
+    <details><summary>Скетч</summary><pre><code>int level = 0;                 // яркость светодиода
+
+void setup() {
+  pinMode(12, INPUT);          // кнопка «ярче»
+  pinMode(10, INPUT);          // кнопка «темнее»
+  pinMode(11, OUTPUT);         // светодиод
+}
+
+void loop() {
+  if (digitalRead(12) == HIGH) {
+    if (level + 1 &lt;= 255) level = level + 1;
+  }
+  if (digitalRead(10) == HIGH) {
+    if (level - 1 &gt;= 0) level = level - 1;
+  }
+  analogWrite(11, level);
+  delay(10);
+}</code></pre></details>
+    <p class="result"><b>Результат.</b> При удержании кнопок яркость плавно меняется от нуля до максимума и обратно.</p>
+  </article>
+
+  <article class="work" id="w22">
+    <h2>2.2. Парковочный радар: HC-SR04 и LCD</h2>
+    <p class="lead">Аналог парктроника: измеряет расстояние, показывает его на экране и предупреждает цветом и звуком.</p>
+    <div class="videos">
+      <figure><video controls preload="none" playsinline poster="img/2-2-sborka.jpg" src="video/2-2-sborka.mp4"></video><figcaption>Монтажная сборка</figcaption></figure>
+      <figure><video controls preload="none" playsinline poster="img/2-2-tinkercad.jpg" src="video/2-2-tinkercad.mp4"></video><figcaption>Модель в Tinkercad</figcaption></figure>
+    </div>
+    <div class="cols">
+      <div><h3>Компоненты</h3><ul><li>Arduino Uno</li><li>Ультразвуковой дальномер HC-SR04</li><li>LCD 16×2 с модулем I2C</li><li>RGB-светодиод и резисторы 220 Ом</li><li>Пьезодинамик</li><li>Тактовая кнопка</li></ul></div>
+      <div><h3>Подключение</h3><table><tr><th>Компонент</th><th>Пин</th></tr><tr><td>HC-SR04 TRIG / ECHO</td><td>7 / 6</td></tr><tr><td>RGB: R / G / B</td><td>~11 / ~10 / ~9</td></tr><tr><td>Пьезодинамик</td><td>8</td></tr><tr><td>Кнопка</td><td>2</td></tr><tr><td>LCD SDA / SCL</td><td>A4 / A5</td></tr></table></div>
+    </div>
+    <h3>Ход работы</h3>
+    <ol>
+      <li>Каждые 200 мс измерять расстояние и усреднять пять замеров.</li>
+      <li>Выводить расстояние в первую строку экрана, шкалу приближения — во вторую.</li>
+      <li>Менять цвет светодиода и частоту сигналов по таблице ниже.</li>
+      <li>По кнопке переключать сантиметры и дюймы. Дребезг убирается паузой 50 мс через <code>millis()</code>.</li>
+    </ol>
+    <div class="scroll"><table>
+      <tr><th>Расстояние</th><th>Светодиод</th><th>Звук</th></tr>
+      <tr><td>больше 100 см</td><td><i class="dot" style="background:#2fb344"></i>зелёный</td><td>нет</td></tr>
+      <tr><td>50–100 см</td><td><i class="dot" style="background:#e6c700"></i>жёлтый</td><td>редкие сигналы</td></tr>
+      <tr><td>20–50 см</td><td><i class="dot" style="background:#ef7d00"></i>оранжевый</td><td>сигналы чаще</td></tr>
+      <tr><td>10–20 см</td><td><i class="dot" style="background:#d92d20"></i>красный</td><td>частые сигналы</td></tr>
+      <tr><td>меньше 10 см</td><td><i class="dot" style="background:#d92d20"></i>красный</td><td>непрерывный тон, на экране STOP!</td></tr>
+    </table></div>
+    <details><summary>Главный фрагмент: измерение расстояния</summary><pre><code>digitalWrite(PIN_TRIG, HIGH);          // импульс 10 мкс
+delayMicroseconds(10);
+digitalWrite(PIN_TRIG, LOW);
+long t = pulseIn(PIN_ECHO, HIGH, 30000); // время эха, мкс
+float cm = t / 58.2;                   // перевод в сантиметры</code></pre></details>
+    <p class="result"><b>Результат.</b> Экран показывает расстояние в сантиметрах и дюймах, при сближении меняются цвет и вторая строка, в модели видно предупреждение STOP!</p>
+  </article>
+
+  <article class="work" id="w23">
+    <h2>2.3. Парковочный радар: датчик звука и LCD</h2>
+    <p class="lead">Дальномер заменён микрофонным модулем: устройство реагирует на звук, а не на расстояние.</p>
+    <div class="videos">
+      <figure><video controls preload="none" playsinline poster="img/2-3-sborka.jpg" src="video/2-3-sborka.mp4"></video><figcaption>Монтажная сборка</figcaption></figure>
+      <figure><video controls preload="none" playsinline poster="img/2-3-cirkit.jpg" src="video/2-3-cirkit.mp4"></video><figcaption>Модель в Cirkit Designer</figcaption></figure>
+    </div>
+    <div class="cols">
+      <div><h3>Компоненты</h3><ul><li>Arduino Uno</li><li>Датчик звука KY-037</li><li>LCD 16×2 с модулем I2C</li><li>RGB-светодиод и резисторы</li><li>Пьезодинамик</li><li>Тактовая кнопка (в сборке)</li></ul></div>
+      <div><h3>Уровни звука в модели</h3><table><tr><th>На экране</th><th>Значение</th></tr><tr><td>Quiet</td><td>тихо</td></tr><tr><td>Loud</td><td>громко</td></tr><tr><td>Very loud!</td><td>очень громко</td></tr></table></div>
+    </div>
+    <h3>Ход работы</h3>
+    <ol>
+      <li>Подключить датчик звука вместо дальномера, экран и светодиод оставить.</li>
+      <li>За короткое время найти наибольшее и наименьшее значение сигнала микрофона.</li>
+      <li>Вычислить размах P-P (разность между ними): чем громче звук, тем он больше.</li>
+      <li>Сравнить размах с порогами, вывести уровень на экран и сменить цвет светодиода.</li>
+    </ol>
+    <p class="result"><b>Результат.</b> В модели экран показывает размах P-P и уровень звука. В сборке остался формат экрана из работы 2.2: без сигнала видно 999.0 cm, при срабатывании датчика число падает и появляется STOP! Это условное значение, а не расстояние.</p>
+  </article>
+
+  <article class="work" id="w24">
+    <h2>2.4. Бинарная схватка</h2>
+    <p class="lead">Игра: четыре светодиода показывают двоичное число, игрок вводит его в десятичном виде.</p>
+    <div class="videos">
+      <figure><video controls preload="none" playsinline poster="img/2-4-sborka.jpg" src="video/2-4-sborka.mp4"></video><figcaption>Монтажная сборка</figcaption></figure>
+      <figure><video controls preload="none" playsinline poster="img/2-4-cirkit.jpg" src="video/2-4-cirkit.mp4"></video><figcaption>Модель в Cirkit Designer</figcaption></figure>
+    </div>
+    <div class="cols">
+      <div><h3>Компоненты</h3><ul><li>Arduino Uno</li><li>Сдвиговый регистр 74HC595</li><li>Четыре светодиода и резисторы</li><li>Матричная клавиатура 4×4</li><li>LCD 16×2 с модулем I2C</li><li>Пьезодинамик</li></ul></div>
+      <div><h3>Примеры из игры</h3><table><tr><th>Светодиоды</th><th>Ответ</th></tr><tr><td><code>0010</code></td><td>2</td></tr><tr><td><code>0101</code></td><td>5</td></tr><tr><td><code>1001</code></td><td>9</td></tr></table></div>
+    </div>
+    <h3>Ход работы</h3>
+    <ol>
+      <li>Показать заставку «Binary Battle!» и ждать нажатия <kbd>#</kbd>.</li>
+      <li>Выбрать число от 0 до 15 и передать его биты в регистр 74HC595, который зажигает светодиоды.</li>
+      <li>Принять ответ с клавиатуры и вывести его в строке Answer.</li>
+      <li>По нажатию <kbd>#</kbd> сравнить ответ с числом.</li>
+      <li>Если верно — показать CORRECT!, прибавить очко и загадать новое число. Если нет — показать WRONG! Try again и ждать новый ответ.</li>
+    </ol>
+    <p>Регистр нужен для экономии пинов: по трём проводам он управляет сразу восемью выходами.</p>
+    <p class="result"><b>Результат.</b> Игра считает очки, при верном ответе показывает число в двоичном виде, а после ошибки даёт попробовать ещё раз.</p>
+  </article>
+</section>
+
+<!-- О ПРОЕКТЕ -->
+<section class="page" id="about">
+  <h1>О проекте</h1>
+  <p class="lead">Сайт подготовлен к защите учебной практики «Программирование микроконтроллеров».</p>
+  <div class="scroll"><table>
+    <tr><th>Выполнил</th><td>Тохтахунов Имир, группа RPO 253</td></tr>
+    <tr><th>Преподаватель</th><td>Исмаилова Р. С.</td></tr>
+    <tr><th>Учебное заведение</th><td>Колледж университета «Туран», Алматы, 2026</td></tr>
+    <tr><th>Платформа</th><td>Веб-сайт на HTML, CSS и JavaScript, без сторонних библиотек</td></tr>
+    <tr><th>Где работает</th><td>В браузере на компьютере и телефоне, в том числе без интернета</td></tr>
+  </table></div>
+  <h2>Вкладки</h2>
+  <ul>
+    <li><b>Главная</b> — список работ и быстрый переход.</li>
+    <li><b>Методика</b> — порядок выполнения, проверка и поиск ошибок.</li>
+    <li><b>Практические работы</b> — видео, компоненты, подключение и ход каждой работы.</li>
+    <li><b>О проекте</b> — сведения об авторе и приложении.</li>
+  </ul>
+</section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
